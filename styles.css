@@ -71,11 +71,13 @@ a:hover { text-decoration-thickness: 2px; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .topbar-inner { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; padding-block: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+/* The brand shrinks (its subtitle wraps) before the tabs and theme button, which always wrap together. */
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; flex: 1 1 26rem; }
 .brand-mark { width: 30px; height: 30px; flex: none; }
 .brand h1 { font-size: 1.15rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
 .brand-sub { margin: 0; color: var(--muted); font-size: 0.8rem; }
 
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
 .tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 999px; }
 .tab {
   font: 600 0.85rem var(--font-body); color: var(--muted);
@@ -247,9 +249,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 640px) {
   .brand h1 { font-size: 1rem; }
-  /* The tabs take their own full-width row on a phone. */
-  .tabs { order: 3; width: 100%; flex-wrap: wrap; border-radius: 18px; }
-  .tab { flex: 1 1 auto; padding-inline: 10px; }
+  /* The tabs take their own full-width row on a phone, on one line down to about 360px (they wrap below that). */
+  .topbar-actions { width: 100%; flex-wrap: wrap; }
+  .tabs { order: 3; width: 100%; flex-wrap: wrap; gap: 2px; border-radius: 18px; }
+  .tab { flex: 1 1 auto; padding-inline: 6px; font-size: 0.8rem; }
   .filter-label { width: 100%; }
   .data-table .col-hide-sm { display: none; }
 }

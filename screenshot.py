@@ -125,7 +125,7 @@ with sync_playwright() as p:
     page.get_by_role("heading", name="Data access endpoints").scroll_into_view_if_needed()
     page.screenshot(path=OUT / "8c-multi-dataset-panel.png")
     page.locator("#state-filter").select_option("")
-    page.get_by_role("tab", name="Dashboard").click()
+    page.get_by_role("tab", name="Federal agencies").click()
     page.get_by_text("Showing 63 of 63 sources").wait_for()
 
     dark = open_page(1400, 900, "dark")
@@ -146,6 +146,19 @@ with sync_playwright() as p:
     overflow = max(overflow, phone.evaluate("document.documentElement.scrollWidth - window.innerWidth"))
     phone.screenshot(path=OUT / "7c-phone-states.png")
 
+    # Header rows: the three tabs fit one row on a 360px phone, and the theme button never wraps away from the tabs.
+    # Vertical centers, since the tabs sit 4px inside their bar while the button is centered on it.
+    tops = ("[...document.querySelectorAll('.tab, .theme-toggle')]"
+            ".map(e => { const r = e.getBoundingClientRect(); return Math.round(r.top + r.height / 2); })")
+    header_rows = {}
+    for width in (360, 1024):
+        header = open_page(width, 800)
+        header_rows[width] = header.evaluate(tops)
+        header.close()
+    tabs_one_row = len(set(header_rows[360][:3])) == 1
+    toggle_beside_tabs = len(set(header_rows[1024])) == 1
+
     print("page errors:", errors or "none")
     print("phone horizontal overflow px:", overflow)
+    print("360px tabs on one row:", tabs_one_row, "| 1024px theme button beside tabs:", toggle_beside_tabs)
     browser.close()

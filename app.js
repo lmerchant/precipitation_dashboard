@@ -15,7 +15,7 @@
     Extra: 'Research projects',
   };
 
-  // The Dashboard, State agencies and International tabs share one panel; each shows only its own sources.
+  // The Federal agencies (view id "dashboard"), State agencies and International tabs share one panel; each shows only its own sources.
   var SCOPE_GROUPS = { states: 'State agencies', international: 'International' };
   var SCOPE_TITLES = {
     dashboard: 'US Precipitation Data Sources',
